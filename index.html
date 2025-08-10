@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emily Smith — Freelance Graphic Designer</title>
+  <meta name="description" content="Portfolio of Emily Smith — Branding, Illustration & Web Design" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#ff6b6b; /* coral */
+      --accent-2:#4bc0c8; /* teal */
+      --glass: rgba(255,255,255,0.04);
+      --maxwidth:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Montserrat,system-ui,-apple-system,'Segoe UI',Roboto,"Helvetica Neue",Arial;
+      color:#e6eef6;
+      background: linear-gradient(180deg,#071029 0%, #071829 50%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-bottom:60px;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxwidth);margin:0 auto;padding:2rem}
+
+    /* Header */
+    header{position:fixed;left:0;right:0;top:0;z-index:80;background:linear-gradient(180deg,rgba(7,14,25,0.6),rgba(7,14,25,0.15));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem}
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:700}
+    .brand .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-family:'Playfair Display',serif;color:#071029}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem;align-items:center}
+    nav li a{padding:.5rem .75rem;border-radius:8px;font-weight:600;color:var(--muted)}
+    nav li a:hover{background:var(--glass);color:var(--accent-2)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:.5rem .9rem;border-radius:10px;color:#071029;font-weight:700}
+    .mobile-toggle{display:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:2rem;align-items:center;padding:6rem 0 3rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:2.6rem;margin:0 0 .6rem}
+    .hero p.lead{color:var(--muted);margin:0 0 1.25rem}
+    .buttons{display:flex;gap:.75rem;align-items:center}
+    .btn{display:inline-block;padding:.65rem 1rem;border-radius:10px;font-weight:700}
+    .btn-outline{border:1px solid rgba(255,255,255,0.06);color:var(--muted);background:transparent}
+
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:1.25rem;box-shadow:0 10px 30px rgba(2,6,23,0.6);display:grid;grid-template-rows:auto 1fr;gap:.75rem}
+    .hero-image{width:100%;height:360px;border-radius:12px;background-image:linear-gradient(135deg,rgba(75,192,200,0.14),rgba(255,107,107,0.08)),url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=2f9d1a3b3a0f3b770b2c45d6fd1bcee9');background-size:cover;background-position:center;border:1px solid rgba(255,255,255,0.03);}
+    .hero-meta{display:flex;gap:.5rem;align-items:center}
+
+    /* Portfolio */
+    section{padding:4rem 0}
+    h2.section-title{font-size:1.6rem;margin:0 0 1rem}
+    .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .filter{padding:.4rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--muted);font-weight:600}
+    .filter.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071029}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .35s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(2,6,23,0.6)}
+    .card img{width:100%;height:220px;object-fit:cover;display:block}
+    .card .meta{padding:1rem}
+    .card .meta h3{margin:0 0 .4rem;font-size:1.05rem}
+    .card .meta p{margin:0;color:var(--muted);font-size:.92rem}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,23,0.6);z-index:120}
+    .modal.open{display:grid}
+    .modal-card{background:#071028;border-radius:12px;max-width:900px;width:calc(100% - 2rem);padding:1rem;display:grid;grid-template-columns:1fr 360px;gap:1rem}
+    .modal-card img{width:100%;height:420px;object-fit:cover;border-radius:8px}
+    .modal-info{padding:.5rem}
+    .modal-close{position:absolute;right:1rem;top:1rem;background:transparent;border:1px solid rgba(255,255,255,0.06);padding:.5rem;border-radius:8px}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:360px 1fr;gap:1.25rem;align-items:start}
+    .profile-photo{width:100%;height:360px;border-radius:12px;background-image:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-family:'Playfair Display';font-size:1.6rem;color:#071029}
+    .skills{display:flex;flex-direction:column;gap:.6rem}
+    .skill{display:flex;flex-direction:column;gap:.3rem}
+    .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width 1s ease}
+
+    /* Contact */
+    .contact-form{max-width:700px}
+    label{display:block;font-weight:600;margin-bottom:.35rem}
+    input,textarea,select{width:100%;padding:.65rem .75rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:150px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+    footer{padding:2rem 0 4rem;color:var(--muted)}
+
+    /* Animations */
+    .fade-up{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+    .in-view{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr 1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .about-grid{grid-template-columns:1fr}
+      .modal-card{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      .nav ul{display:none}
+      .mobile-toggle{display:block;border:1px solid rgba(255,255,255,0.04);padding:.5rem;border-radius:8px}
+      .hero{grid-template-columns:1fr;gap:1rem;padding-top:5.5rem}
+      .grid{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav container">
+      <div class="brand">
+        <div class="">
+  <img src="a7489c82-9f3a-44e7-b82d-5832594be548.png"  style="width: 50px; height: auto;">
+</div>
+        <div>
+          <div style="font-weight:700">Emily Smith</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:2px">Freelance Graphic Designer</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:.6rem;align-items:center">
+        <a class="cta" href="#contact">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="container hero">
+      <div class="hero-copy fade-up">
+        <p style="color:var(--accent-2);font-weight:700;margin:0">Hi, I'm Emily —</p>
+        <h1 style="font-family: 'Arial', sans-serif;">Creating bold brands &amp; expressive visuals that tell stories</h1>
+        <p class="lead">I’m a freelance graphic designer focused on brand identity, illustration and digital product visuals. I help startups and creatives build memorable brands and delightful experiences.</p>
+        <div class="buttons">
+          <a class="btn cta" href="#portfolio">View Portfolio</a>
+          <a class="btn btn-outline" href="#about">About Me</a>
+        </div>
+        <div style="margin-top:1rem;color:var(--muted);font-size:.95rem">Available for freelance projects — open to remote collaborations worldwide.</div>
+      </div>
+
+      <div class="hero-card fade-up" style="--delay:.1s">
+        <div class="hero-image" role="img" aria-label="Colorful graphic artwork"></div>
+        <div class="hero-meta">
+          <div style="flex:1">
+            <div style="font-weight:700">Selected Clients</div>
+            <div style="color:var(--muted);font-size:.9rem">PixelCraft • Arcadia Studio • Little Leaf Co.</div>
+          </div>
+          <div style="text-align:right;color:var(--muted);font-size:.9rem">Based in Mexico • Remote</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="container">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="filters" role="tablist" aria-label="Portfolio filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="branding">Branding</button>
+        <button class="filter" data-filter="illustration">Illustration</button>
+        <button class="filter" data-filter="web">Web</button>
+      </div>
+
+      <div class="grid" id="portfolioGrid">
+        <!-- Card 1 -->
+        <article class="card fade-up" data-category="branding" tabindex="0" aria-labelledby="p1title">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop" alt="Branding project preview">
+          <div class="meta">
+            <h3 id="p1title">Bloom & Co — Brand Identity</h3>
+            <p>Complete visual identity for a boutique floral studio (logo, collateral & packaging).</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card fade-up" data-category="illustration" tabindex="0" aria-labelledby="p2title">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop" alt="Illustration project preview">
+          <div class="meta">
+            <h3 id="p2title">Moonlight Market — Key Illustrations</h3>
+            <p>Custom illustration set for an e-commerce landing campaign.</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card fade-up" data-category="web" tabindex="0" aria-labelledby="p3title">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Web design preview">
+          <div class="meta">
+            <h3 id="p3title">Arcadia Studio — Landing Page</h3>
+            <p>Landing page design and hero graphics for a creative agency.</p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card fade-up" data-category="branding" tabindex="0" aria-labelledby="p4title">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop" alt="Packaging design">
+          <div class="meta">
+            <h3 id="p4title">Little Leaf — Packaging</h3>
+            <p>Eco-friendly packaging and product labeling for an herbal tea brand.</p>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card fade-up" data-category="illustration" tabindex="0" aria-labelledby="p5title">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop" alt="Character illustration">
+          <div class="meta">
+            <h3 id="p5title">Character Series — Editorial</h3>
+            <p>Whimsical character series for an editorial spread.</p>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card fade-up" data-category="web" tabindex="0" aria-labelledby="p6title">
+          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1200&auto=format&fit=crop" alt="App UI">
+          <div class="meta">
+            <h3 id="p6title">Seed — App UI Kit</h3>
+            <p>UI kit and marketing visuals for a wellness mobile app.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Modal (Portfolio detail) -->
+    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card" role="document">
+        <button class="modal-close" aria-label="Close project">✕</button>
+        <div style="padding:.25rem">
+          <img id="modalImg" src="" alt="Project large preview">
+        </div>
+        <div class="modal-info">
+          <h3 id="modalTitle">Project Title</h3>
+          <p id="modalDesc" style="color:var(--muted)">Project description — brief summary of the brief, approach, and deliverables.</p>
+          <div style="margin-top:1rem">
+            <strong>Role:</strong> Brand Identity, Art Direction<br>
+            <strong>Tools:</strong> Adobe Illustrator, Photoshop, Figma
+          </div>
+          <div style="margin-top:1.25rem">
+            <a class="btn cta" id="modalView" href="#" target="_blank">View Project</a>
+            <button class="btn btn-outline" id="modalClose">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about" class="container">
+      <h2 class="section-title">About</h2>
+      <div class="about-grid">
+        <center><div  >
+  <img src="unnamed.png" alt="Mi foto de perfil" style="width: 80%; height: auto; border-radius: 50%;">
+</div></center>
+        <div class="bio fade-up">
+          <h3 style="margin-top:0">Hello — I'm Emily</h3>
+          <p style="color:var(--muted)">I’m a passionate graphic designer with 6+ years of experience creating visual identities, packaging, and illustration for clients worldwide. I combine strategic thinking with expressive visuals to help brands stand out.</p>
+
+          <h4 style="margin-top:1.2rem">Services</h4>
+          <ul style="color:var(--muted)">
+            <li>Brand Identity & Logo Design</li>
+            <li>Packaging & Print Design</li>
+            <li>Illustration & Digital Art</li>
+            <li>UI/UX Visuals & Marketing Graphics</li>
+          </ul>
+
+          <h4 style="margin-top:1rem">Skills</h4>
+          <div class="skills">
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><span>Branding</span><span>95%</span></div>
+              <div class="bar"><i style="width:0%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><span>Illustration</span><span>88%</span></div>
+              <div class="bar"><i style="width:0%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><span>UI / Web Visuals</span><span>82%</span></div>
+              <div class="bar"><i style="width:0%"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2 class="section-title">Contact</h2>
+      <p style="color:var(--muted)">Interested in working together? Send a message and I’ll get back within 2 business days.</p>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" required placeholder="Your name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@company.com">
+          </div>
+        </div>
+
+        <div style="margin-top:1rem">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" placeholder="Project, collaboration, or query">
+        </div>
+
+        <div style="margin-top:1rem">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+        </div>
+
+        <div style="margin-top:1rem;display:flex;gap:.75rem;align-items:center">
+          <button class="btn cta" type="submit">Send Message</button>
+          <button class="btn btn-outline" type="reset">Reset</button>
+          <div id="formStatus" style="color:var(--muted);margin-left:1rem"></div>
+        </div>
+      </form>
+
+  
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <div>
+        <div style="font-weight:700">Emily Smith</div>
+        <div style="color:var(--muted)">Freelance Graphic Designer • Netherlands</div>
+      </div>
+      <div style="color:var(--muted)">© <span id="year"></span> Vistaprint.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Small helper: smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+
+    // Mobile menu simple toggle (keeps it minimal so it can be adapted to multi-page)
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    mobileToggle && mobileToggle.addEventListener('click', ()=>{
+      const nav = document.querySelector('nav ul');
+      if(nav.style.display==='flex') nav.style.display='none'; else nav.style.display='flex';
+      nav.style.flexDirection = 'column';
+      nav.style.position='absolute';
+      nav.style.right='1rem';
+      nav.style.top='64px';
+      nav.style.background='linear-gradient(180deg, rgba(7,14,25,0.98), rgba(7,14,25,0.95))';
+      nav.style.padding='1rem';
+      nav.style.borderRadius='8px';
+    })
+
+    // IntersectionObserver to reveal elements on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          entry.target.querySelectorAll('.bar > i').forEach((el,idx)=>{
+            // animate skill bars only once
+            if(!el.dataset.animated){
+              el.style.width = ['95%','88%','82%'][idx] || '75%';
+              el.dataset.animated = '1';
+            }
+          })
+        }
+      })
+    },{threshold:0.12})
+    document.querySelectorAll('.fade-up').forEach(el=>io.observe(el))
+
+    // Portfolio filtering & modal
+    const filters = Array.from(document.querySelectorAll('.filter'));
+    const cards = Array.from(document.querySelectorAll('.card'));
+    filters.forEach(f=>f.addEventListener('click', ()=>{
+      filters.forEach(x=>x.classList.remove('active'));
+      f.classList.add('active');
+      const filter = f.dataset.filter;
+      cards.forEach(c=>{
+        if(filter==='all' || c.dataset.category===filter) c.style.display='block'; else c.style.display='none';
+      })
+    }))
+
+    const modal = document.getElementById('projectModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalView = document.getElementById('modalView');
+    const modalCloseBtns = document.querySelectorAll('#modalClose, .modal-close');
+
+    function openProject(card){
+      const img = card.querySelector('img').src;
+      const title = card.querySelector('h3').innerText;
+      const desc = card.querySelector('p').innerText;
+      modalImg.src = img.replace(/q=80&w=1200/,'q=80&w=1600');
+      modalTitle.innerText = title;
+      modalDesc.innerText = desc + ' — Detailed case study and deliverables can be linked here.';
+      modalView.href = '#';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    cards.forEach(c=>{
+      c.addEventListener('click', ()=>openProject(c));
+      c.addEventListener('keypress', (e)=>{ if(e.key === 'Enter') openProject(c) });
+    })
+    modalCloseBtns.forEach(b=>b.addEventListener('click', ()=>{ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }))
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); } })
+
+    // Contact form: client-side validation + simulated send
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+   form.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+  const subject = form.subject.value.trim() || 'Contact from website';
+  const message = form.message.value.trim();
+
+  if (!name || !email || !message) {
+    status.textContent = 'Please fill in name, email and message.';
+    return;
+  }
+
+  // Construir link mailto
+  const mailtoLink = `mailto:jaret_cuenca@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+
+  // Abrir app de correo
+  window.location.href = mailtoLink;
+
+  // Opcional: resetear formulario y limpiar status
+  form.reset();
+  status.textContent = '';
+});
+
+
+    // Footer year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Accessibility: close modal with Esc
+    window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); } })
+
+  </script>
+</body>
+</html>
